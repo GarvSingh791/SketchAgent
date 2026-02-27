@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "sketchagent": {
+      "command": "python",
+      "args": ["-m", "mcp_server"],
+      "cwd": "<path-to-Sketchagent>",
+      "env": {
+        "GOOGLE_API_KEY": "your_key_here"
+      }
+    }
+  }
+}

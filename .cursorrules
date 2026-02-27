@@ -1,0 +1,40 @@
+# .cursorrules
+
+## Project: SketchAgent
+Multi-agent AI pipeline: hand-drawn wireframe → deployed Next.js app
+ALL AGENTS USE GOOGLE GEMINI (single provider, single API key)
+
+## Architecture
+- Backend: Python 3.11+ with FastAPI + LangGraph
+- Frontend dashboard: Next.js 15 + Tailwind CSS + TypeScript
+- AI Provider: Google Gemini (Flash for speed, Pro for code generation)
+- Agents: Vision (Gemini Flash), Architect (Gemini Flash), Generator (Gemini Pro), Validator (Gemini Flash)
+- Shared Gemini client: agents/gemini_client.py
+- Deployment: Vercel CLI
+
+## Coding Standards
+- Python: Type hints everywhere. Pydantic models for all data. Async where possible.
+- TypeScript: Strict mode. Interface-first. No `any` types.
+- All agent outputs must conform to schemas in agents/schemas.py
+- Use environment variables for ALL secrets and config
+- Every function must have a docstring
+- ALL Gemini calls must use response_mime_type="application/json" for structured output
+
+## File Organization
+- agents/ — Python agent implementations (one file per agent)
+- agents/gemini_client.py — shared Gemini SDK setup (all agents import from here)
+- api/ — FastAPI server
+- dashboard/ — Next.js frontend
+- No cross-directory imports between agents/ and dashboard/
+
+## Error Handling
+- Every agent must catch exceptions and return a partial result rather than crashing
+- Use structured error types, not bare exceptions
+- Log all agent inputs/outputs for debugging
+- All Gemini calls have timeout protection
+
+## Key Patterns
+- Agent output flows: image → VisionAnalysis → ArchitectureSpec → GeneratedProject → URL
+- WebSocket for real-time progress updates to dashboard
+- Each agent is a pure function: input schema → output schema
+- Gemini JSON mode eliminates parsing failures
